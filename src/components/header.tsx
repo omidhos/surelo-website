@@ -3,10 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { navigation } from "@/config/content";
-import { Glass } from "@/vendor/glisse";
+import dynamic from "next/dynamic";
 import { Brand } from "./brand";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "./ui/sheet";
+
+const Glass = dynamic(() => import("@/vendor/glisse").then(module => module.Glass), {
+  ssr: false,
+  loading: () => <div className="mast-glass bg-white/95" aria-hidden />,
+});
 
 export function Header() {
   const [active, setActive] = useState<string>("home");

@@ -25,7 +25,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - name: Check responsive layout, interactions and Lighthouse scores
+      - name: Check responsive layout and interactions
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright-core@1.58.2 lighthouse@13.0.1
           cp scripts/review.mjs "$RUNNER_TEMP/qa/"
@@ -36,4 +36,14 @@ jobs:
         if: always() && hashFiles('package-lock.json') != ''
         run: |
           "$RUNNER_TEMP/qa/node_modules/.bin/lighthouse" http://localhost:3000/ --chrome-flags="--headless" --quiet --output=json --output-path="$RUNNER_TEMP/audit.json"
-          node -e "const r=require(process.env.RUNNER_TEMP+'/audit.json'); console.log('Lighthouse',Object.values(r.categories).map(c=>[c.title,c.score*100])); console.log('Opportunities',Object.values(r.audits).filter(a=>a.score!==null && a.score<0.9).map(a=>a.id))"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/audit.json'); console.log('Lighthouse',Object.values(r.categories).map(c=>[c.title,Math.round(c.score*100)])); console.log('Opportunities',Object.values(r.audits).filter(a=>a.score!==null && a.score<0.9).map(a=>[a.id,a.displayValue]));console.log('Metrics',r.audits.metrics.details.items[0].largestContentfulPaint, r.audits.metrics.details.items[0].totalBlockingTime);console.log('Largest requests',r.audits['network-requests'].details.items.sort((a,b)=>b.transferSize-a.transferSize).slice(0,8).map(i=>[i.url.slice(0,110),i.transferSize]))"
+      - name: Check the published preview and source without signing in
+        if: always() && github.repository == 'omidhos/surelo-website'
+        run: |
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 10 https://surelo-website.netlify.app/ -o "$RUNNER_TEMP/preview.html" && grep -q "$COMMIT_REF" "$RUNNER_TEMP/preview.html"; then
+              break
+            fi
+            sleep 8
+          done
+          node "$RUNNER_TEMP/qa/review.mjs" --live

@@ -3,31 +3,38 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useAnimate } from "motion/react-mini";
 import { copy, slides } from "@/config/content";
 import { Button } from "./ui/button";
 
 export function Hero() {
   const [index, setIndex] = useState(0);
-  const reduce = useReducedMotion();
+  const [visible, setVisible] = useState(0);
+  const [gallery, animate] = useAnimate<HTMLDivElement>();
   const slide = slides[index];
   const change = (step: number) => setIndex(value => (value + step + slides.length) % slides.length);
 
   return (
     <section id="home" tabIndex={-1} aria-labelledby="headline" className="hero">
-      <AnimatePresence initial={false}>
-        <motion.div
-          className="hero-media" data-slide={slide.image} key={slide.image}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          transition={{ duration: reduce ? 0 : 0.3 }}
-        >
-          <Image
-            data-glisse-backdrop="" src={"/images/business/" + slide.image + ".webp"}
-            alt="" fill sizes="(max-width: 760px) 140vw, 100vw"
-            quality={85} preload={index === 0} loading={index ? "eager" : undefined}
-          />
-        </motion.div>
-      </AnimatePresence>
+      <div ref={gallery}>
+        {slides.map(({ image }, i) => (i === index || i === visible) && (
+          <div className="hero-media" data-slide={image} key={image}>
+            <Image
+              data-glisse-backdrop="" src={"/images/business/" + image + ".webp"}
+              alt="" fill sizes="(max-width: 759px) 125vw, (max-width: 1023px) 120vw, 100vw"
+              quality={75} loading="eager" fetchPriority="high"
+              onLoad={({ currentTarget }) => {
+                if (i !== index || i === visible) return;
+                setVisible(i);
+                if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                  animate(currentTarget, { opacity: [0.55, 1] }, { duration: 0.26 });
+                }
+              }}
+              onError={() => { if (i === index) setIndex(visible); }}
+            />
+          </div>
+        ))}
+      </div>
       <div className="frame hero-inner">
         <div className="hero-copy">
           <h1 id="headline">Connecting Global<br /> Supply with<br /> Australian Markets<span>.</span></h1>

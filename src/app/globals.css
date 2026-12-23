@@ -139,7 +139,7 @@ details[open] svg path:last-child { display: none; }
 .footer-main nav a { min-height: 44px; display: inline-flex; align-items: center; font-size: .9375rem; }
 .footer-main .details { font-size: .9375rem; }
 .back-top { position: absolute; right: 0; top: 48px; border-radius: 8px; }
-.footer-base { border-top: 1px solid #40516a; padding-block: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: .8125rem; color: #d3deeb; }
+.footer-base { border-top: 1px solid #40516a; padding-block: 24px 64px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: .8125rem; color: #d3deeb; }
 
 @media (min-width: 544px) {
   .hero-actions a { width: auto; }
@@ -166,7 +166,7 @@ details[open] svg path:last-child { display: none; }
   .footer-main nav { grid-row: 2; }
 }
 @media (min-width: 760px) and (max-width: 1023px) {
-  .hero-media[data-slide="ship"] img { object-position: 77% center; }
+  .hero-media[data-slide="ship"] img { object-position: 91% center; }
   .hero-media[data-slide="ship"]::after { background: linear-gradient(90deg,rgb(4 22 42 / .88),rgb(4 22 42 / .55) 51%,transparent 80%),linear-gradient(transparent 68%,rgb(4 22 42 / .64)); }
   .hero-actions { flex-direction: column; align-items: start; }
   .hero-actions a { width: 264px; }

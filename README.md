@@ -19,7 +19,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run check` for type check
 
 ## Content and assets
 
-- Edit approved contacts and the typed management profiles in `src/config/business.ts`. Unset optional properties stay hidden. Omit a portrait filename to display initials.
+- Edit approved contacts and the typed management profiles in `src/config/business.ts`. Unset optional properties stay hidden. Add any future approved contact channel as a child of `ContactDetails`. Omit a portrait filename to display initials.
 - Edit navigation, service descriptions and enquiry types in `src/config/content.ts`. The form validates locally and prepares an email draft. The visitor sends it in their own email app. No enquiry data is stored or submitted to a server.
 - Store only approved, metadata-free web images in `public/images`. Keep source portraits, documents and local environment files outside Git. The maritime scenes and Sydney view are generated illustrations. They do not depict business assets. The dotted globe uses [Natural Earth](https://www.naturalearthdata.com/) land outlines. Arcs are illustrative.
 - The Maritime S logo and portraits belong to their respective owners. Public access to this repository does not grant permission to reuse them.
@@ -34,4 +34,4 @@ For a future production launch, approve the domain and contact details, merge th
 
 ## Implementation
 
-Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui components, Radix Dialog, Lucide, Motion and local Manrope and Inter fonts. The Glass component and its rendering dependencies from [Glisse 1.0.2](https://github.com/0kzh/glisse) are included under their MIT licence in `src/vendor/glisse`. The stylesheet is limited to the used surface. Component and font licences are included alongside the files. Design review followed [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky.
+Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui components, Radix Dialog, Lucide, Motion and local Manrope and Inter fonts. The [Inter Latin subset](https://github.com/vuejs/vitepress/tree/main/src/client/theme-default/fonts) is distributed with VitePress. The Glass component and its rendering dependencies from [Glisse 1.0.2](https://github.com/0kzh/glisse) are included under their MIT licence in `src/vendor/glisse`. The stylesheet is limited to the used surface. Component and font licences are included alongside the files. Design review followed [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky.
