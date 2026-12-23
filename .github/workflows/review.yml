@@ -1,0 +1,36 @@
+name: Website review
+on:
+  push:
+    branches: [develop]
+permissions:
+  contents: read
+concurrency:
+  group: surelo-review
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      BRANCH: develop
+      COMMIT_REF: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Check responsive layout, interactions and Lighthouse scores
+        run: |
+          npm install --prefix "$RUNNER_TEMP/qa" --no-audit --no-fund playwright-core@1.58.2 lighthouse@13.0.1
+          cp scripts/review.mjs "$RUNNER_TEMP/qa/"
+          npm start > "$RUNNER_TEMP/next.log" 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:3000/ -o /dev/null
+          node "$RUNNER_TEMP/qa/review.mjs"
+          "$RUNNER_TEMP/qa/node_modules/.bin/lighthouse" http://localhost:3000/ --chrome-flags="--headless" --quiet --output=json --output-path="$RUNNER_TEMP/audit.json"
+          node -e "const r=require(process.env.RUNNER_TEMP+'/audit.json'); console.log('Lighthouse',Object.values(r.categories).map(c=>[c.title,c.score*100])); console.log('Opportunities',Object.values(r.audits).filter(a=>a.score!==null && a.score<0.9).map(a=>a.id))"
