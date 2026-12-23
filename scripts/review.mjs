@@ -111,8 +111,12 @@ try {
     const repo = await browser.newPage();
     const github = await repo.goto("https://github.com/omidhos/surelo-website/tree/develop", { waitUntil: "domcontentloaded", timeout: 45000 });
     assert.equal(github.status(), 200);
-    await repo.getByRole("link", { name: "package.json", exact: true }).first().waitFor({ state: "attached" });
-    console.log("Signed-out source", repo.url(), github.status(), await repo.title());
+    assert.match(await repo.title(), /surelo-website/i);
+    console.log("Signed-out repository", repo.url(), github.status(), await repo.title());
+    const source = await repo.goto("https://raw.githubusercontent.com/omidhos/surelo-website/develop/package.json");
+    assert.equal(source.status(), 200);
+    assert.equal((await source.json()).name, "surelo-website");
+    console.log("Signed-out source", repo.url(), source.status());
   }
 } finally {
   await browser.close();

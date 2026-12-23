@@ -10,7 +10,7 @@ export function About() {
   return (
     <section id="about" tabIndex={-1} aria-labelledby="about-title" className="frame block-pad split about">
       <div className="picture">
-        <Image src="/images/business/sydney.webp" alt="Sydney Harbour Bridge and the city skyline" fill sizes="(min-width: 900px) 46vw, 100vw" />
+        <Image src="/images/business/sydney.webp" alt="Sydney Harbour Bridge and the city skyline" fill fetchPriority="low" sizes="(min-width: 1600px) 720px, (min-width: 900px) 44vw, 90vw" />
       </div>
       <div>
         <p className="label">About SURELO</p>
@@ -29,7 +29,7 @@ export function Capabilities() {
           <p className="label">Capabilities</p>
           <h2 id="capabilities-title">From global sourcing to local distribution</h2>
           <div className="picture">
-            <Image src="/images/business/port.webp" alt="Container cranes at a port at sunset" fill sizes="(min-width: 900px) 40vw, 100vw" />
+            <Image src="/images/business/port.webp" alt="Container cranes at a port at sunset" fill fetchPriority="low" sizes="(min-width: 1600px) 640px, (min-width: 900px) 38vw, 90vw" />
           </div>
         </div>
         <div className="services">
@@ -61,7 +61,7 @@ export function Partnerships() {
             <a href="#contact">Discuss a Partnership <ArrowUpRight aria-hidden /></a>
           </Button>
         </div>
-        <Image src="/images/business/connections.webp" alt="" width={1200} height={1200} sizes="(min-width: 900px) 40vw, 90vw" />
+        <Image src="/images/business/connections.webp" alt="" width={1200} height={1200} fetchPriority="low" unoptimized />
       </div>
     </section>
   );
@@ -78,7 +78,7 @@ export function Team() {
           <li key={member.name}>
             <div className="portrait">
               {member.image ? (
-                <Image src={"/images/team/" + member.image} alt={member.name} fill
+                <Image src={"/images/team/" + member.image} alt={member.name} fill fetchPriority="low"
                   style={{ objectPosition: member.position }}
                   sizes="(min-width: 1024px) 22vw, (min-width: 544px) 44vw, 90vw" />
               ) : <span aria-hidden>{member.name.split(" ").map(part => part[0]).join("")}</span>}
