@@ -175,7 +175,7 @@ details[open] svg path:last-child { display: none; }
 }
 @media (min-width: 900px) {
   .about { grid-template-columns: 1.08fr 1fr; }
-  .about .picture { order: 0; aspect-ratio: 1.36; min-height: 356px; }
+  .about .picture { order: 0; width: 100%; aspect-ratio: 1.36; min-height: 356px; }
   .capabilities { grid-template-columns: .82fr 1fr; }
   .capabilities .picture { aspect-ratio: 1.64; }
   .partnerships { grid-template-columns: 1fr .93fr; gap: 6vw; }
@@ -185,7 +185,7 @@ details[open] svg path:last-child { display: none; }
   :root { --nav: 88px; }
   .brand { width: clamp(144px,11vw,180px); }
   .desktop-nav { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 48px); }
-  .desktop-nav a { font-size: clamp(.875rem, 1.04vw, 1rem); font-weight: 500; position: relative; display: grid; place-items: center; min-height: 48px; transition: color .18s var(--ease); }
+  .desktop-nav a { font-size: clamp(.875rem, 1.04vw, 1rem); font-weight: 500; position: relative; display: grid; place-items: center; min-width: 44px; min-height: 48px; transition: color .18s var(--ease); }
   .desktop-nav a::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--primary); transform: scaleX(0); transition: transform .2s var(--ease); }
   .desktop-nav a[aria-current]::after { transform: scaleX(1); }
   .services summary { grid-template-columns: 3.5rem 1fr 24px; }

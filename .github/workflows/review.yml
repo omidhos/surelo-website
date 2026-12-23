@@ -32,5 +32,8 @@ jobs:
           npm start > "$RUNNER_TEMP/next.log" 2>&1 &
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:3000/ -o /dev/null
           node "$RUNNER_TEMP/qa/review.mjs"
+      - name: Measure the production build
+        if: always() && hashFiles('package-lock.json') != ''
+        run: |
           "$RUNNER_TEMP/qa/node_modules/.bin/lighthouse" http://localhost:3000/ --chrome-flags="--headless" --quiet --output=json --output-path="$RUNNER_TEMP/audit.json"
           node -e "const r=require(process.env.RUNNER_TEMP+'/audit.json'); console.log('Lighthouse',Object.values(r.categories).map(c=>[c.title,c.score*100])); console.log('Opportunities',Object.values(r.audits).filter(a=>a.score!==null && a.score<0.9).map(a=>a.id))"

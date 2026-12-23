@@ -4,7 +4,7 @@ A single-page introduction to a Sydney-based international trade and product sou
 
 ## Preview
 
-The Netlify project should track `develop`. Use the stable project URL from the Netlify dashboard for reviews. Only a successful deployment replaces the current site. The preview has no custom domain and is marked noindex. Everything on it, including the contact details, is public.
+Review [SURELO on Netlify](https://surelo-website.netlify.app/). Push changes to `develop` to update this URL. Only a successful Netlify build replaces the current site. The preview has no custom domain and is marked noindex. Everything on it, including the contact details, is public.
 
 ## Local development
 
@@ -26,7 +26,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run check` for type check
 
 ## Deployment
 
-Connect the GitHub repository to a separate Netlify preview project. Set its deployment branch to `develop` and keep the Next.js runtime enabled. The root `netlify.toml` runs the checks and builds `.next`. Push reviewed updates to `develop` and check that the deployed commit matches the `site-revision` meta tag. Use the same project URL after every update.
+The Netlify preview project follows `develop` with the Next.js runtime. The root `netlify.toml` runs the checks and builds `.next`. Check that the deployed commit matches the `site-revision` meta tag. GitHub Actions also checks the responsive layout and enquiry flow in Chrome and runs Lighthouse against a production build on the runner.
 
 Netlify provides the site URL and commit automatically. If a different host does not supply a URL, set `PREVIEW_URL` to the preview's public HTTPS origin. Keep `SITE_URL` empty on previews. See `.env.example`.
 
