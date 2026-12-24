@@ -5,3 +5,27 @@
 [build.environment]
   NODE_VERSION = "24"
   NEXT_TELEMETRY_DISABLED = "1"
+
+[[redirects]]
+  from = "https://surelo.au/*"
+  to = "https://www.surelo.com.au/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.surelo.au/*"
+  to = "https://www.surelo.com.au/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://surelo.online/*"
+  to = "https://www.surelo.com.au/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.surelo.online/*"
+  to = "https://www.surelo.com.au/:splat"
+  status = 301
+  force = true
