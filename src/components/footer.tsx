@@ -18,7 +18,7 @@ export function Footer() {
           <a className="back-top" aria-label="Back to top" href="#home"><ArrowUp aria-hidden /></a>
         </div>
         <div className="footer-base">
-          <p>© {new Date().getFullYear()} {business.name}</p>
+          <p>© {business.foundingYear}–{new Date().getFullYear()} {business.name}</p>
           <p>ABN {business.abn} · {business.registration}</p>
         </div>
       </div>

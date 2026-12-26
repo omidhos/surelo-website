@@ -31,7 +31,7 @@ export const enquiryTypes = [
 export const copy = {
   hero: "SURELO is a Sydney-based international trade business specialising in product sourcing, imports, wholesale distribution and e-commerce.",
   about: [
-    "Based in Sydney, New South Wales, we connect manufacturers and suppliers around the world with opportunities in Australia.",
+    "Established in 2022 and based in Sydney, New South Wales, we connect manufacturers and suppliers around the world with opportunities in Australia.",
     "We source products across a range of categories. For each one, we consider how to reach Australian customers through wholesale distribution, retail and online marketplaces.",
   ],
   partnerships: [

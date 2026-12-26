@@ -14,6 +14,7 @@ export const contact: Contact = {
 
 export const business = {
   name: "SURELO",
+  foundingYear: 2022,
   abn: "80 271 703 436",
   registration: "Individual / Sole Trader",
   emailLink: "mailto:" + contact.email,
@@ -31,6 +32,6 @@ export type Member = {
 export const team: Member[] = [
   { name: "Surush Sartepe", role: "Founder & CEO", image: "surush.webp", position: "50% 30%" },
   { name: "Pedram Joodi", role: "Business Partner & COO", image: "pedram.webp", position: "50% 20%" },
-  { name: "Pouria Yami", role: "Business Development Manager", image: "pouria.webp", position: "50% 30%" },
-  { name: "Omid Hosseini", role: "Digital & Web Development Manager", image: "omid.webp", position: "50% 35%" },
+  { name: "Pouria Khorrami Far", role: "Business Development Manager", image: "pouria.webp", position: "50% 30%" },
+  { name: "Omid Hosseini", role: "CTO, Digital & Web Development Manager", image: "omid.webp", position: "50% 35%" },
 ];
